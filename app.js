@@ -1,8 +1,36 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const loader = document.querySelector('.page-loader');
-  window.addEventListener('load', () => setTimeout(() => loader?.classList.add('hidden'), 350));
-  setTimeout(() => loader?.classList.add('hidden'), 1800);
+// KPT loader: runs independently so errors in workspace setup cannot trap the page.
+(function startKPTLoader() {
+  function showThenHideLoader() {
+    const loader = document.querySelector('.page-loader');
+    if (!loader || loader.dataset.kptLoaderStarted === 'true') return;
 
+    loader.dataset.kptLoaderStarted = 'true';
+    loader.classList.remove('hidden', 'is-hidden', 'is-leaving');
+    loader.removeAttribute('hidden');
+    loader.setAttribute('aria-hidden', 'false');
+    loader.style.setProperty('opacity', '1', 'important');
+    loader.style.setProperty('visibility', 'visible', 'important');
+    loader.style.setProperty('pointer-events', 'auto', 'important');
+    loader.style.transition = 'opacity 450ms ease';
+
+    window.setTimeout(() => {
+      loader.style.setProperty('opacity', '0', 'important');
+      loader.style.setProperty('visibility', 'hidden', 'important');
+      loader.style.setProperty('pointer-events', 'none', 'important');
+      loader.setAttribute('aria-hidden', 'true');
+      window.setTimeout(() => loader.remove(), 500);
+    }, 3000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showThenHideLoader, { once: true });
+  } else {
+    showThenHideLoader();
+  }
+})();
+
+// Initialize the workspace after its HTML has been parsed.
+document.addEventListener('DOMContentLoaded', () => {
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
   menuButton?.addEventListener('click', () => {

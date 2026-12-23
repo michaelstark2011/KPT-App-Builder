@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KPT Visual Website Builder</title>
-  <link rel="icon" href="icon.png" type="image/svg+xml">
+  <link rel="icon" href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/layout-template.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="builder-page">
-  <div class="page-loader" aria-hidden="true"><span class="loader-mark">K</span><div class="loader-line"><i></i></div></div>
+  <div class="page-loader" aria-hidden="false"><div class="loader-content"><div class="loader-mark">KPT</div><h2>APP BUILDER</h2><p>Build Anything. Run Anywhere.</p><div class="loader-line"><i></i></div></div></div>
   <header class="site-header builder-header">
     <a class="brand" href="index.html"><span class="brand-mark">K</span><span>KPT</span></a>
-    <nav class="main-nav"><a href="products.html">Product <span class="chevron">⌄</span></a><a href="templates.html">Templates</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a><a href="resources.html">Builder</a></nav>
+    <div class="workspace-context"><span>Workspace</span><span class="context-separator">/</span><b>Website Builder</b><span class="context-pill">Editor</span></div>
     <div class="header-actions"><a class="login" href="login.html">Log in</a><button class="button small" type="button" id="open-site-preview">View site</button><button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
   </header>
 
@@ -35,7 +35,7 @@
     </div>
 
     <div class="builder-workspace">
-      <aside class="component-panel">
+      <aside class="component-panel" aria-label="Builder elements">
         <div class="panel-title"><b>Website, app &amp; game blocks</b><small>Click or drag blocks; click canvas text to edit</small></div>
         <div class="component-search"><input id="component-search" type="search" placeholder="Search components" aria-label="Search components"></div>
         <div class="component-list">
@@ -59,7 +59,7 @@
         </div>
       </aside>
 
-      <section class="canvas-area">
+      <section class="canvas-area" aria-label="Website editing canvas">
         <div class="canvas-ruler"><span>0</span><span>320</span><span>640</span><span>960</span><span>1280</span></div>
         <div class="page-manager">
           <div class="page-manager-top">
@@ -93,7 +93,7 @@
         </div>
       </section>
 
-      <aside class="inspector-panel">
+      <aside class="inspector-panel" aria-label="Element settings">
         <div class="inspector-tabs"><button class="active" data-inspector-tab="style">Style</button><button data-inspector-tab="settings">Settings</button></div>
         <div class="inspector-content" data-inspector-panel="style">
           <div class="selection-name"><small>SELECTED COMPONENT</small><b id="selected-component">Navigation</b></div>

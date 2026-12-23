@@ -24,3 +24,38 @@
             });
         }
     });
+
+    /* KPT UNIVERSAL LOADER CONTROLLER */
+
+(function () {
+    function runKPTLoader() {
+        const loader = document.getElementById("kptPageLoader");
+
+        if (!loader || loader.dataset.started === "true") return;
+
+        loader.dataset.started = "true";
+
+        loader.classList.remove("hidden");
+        loader.style.opacity = "1";
+        loader.style.visibility = "visible";
+        loader.setAttribute("aria-hidden", "false");
+
+        setTimeout(function () {
+            loader.classList.add("hidden");
+            loader.setAttribute("aria-hidden", "true");
+
+            setTimeout(function () {
+                loader.remove();
+            }, 500);
+
+        }, 3000);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", runKPTLoader, {
+            once: true
+        });
+    } else {
+        runKPTLoader();
+    }
+})();
