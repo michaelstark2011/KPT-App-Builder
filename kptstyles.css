@@ -199,7 +199,7 @@ header .logo{
     transform: rotate(180deg);
 }
 .startnav{   
-     padding: 20px;
+    padding: 20px;
     border-radius: 10px;
     position: relative;
     z-index: 10000;
@@ -366,9 +366,10 @@ main{
 
 .main .mainlinks .mainstart:hover{
     transition: 1s;
-    transform:scale(1.12);
-    transform-style: preserve-3d;       
+    transform:scale(1.12);     
     animation: glow 2s ease-in-out 0.0001s infinite alternate;
+    display: inline-block;
+    transform-style: preserve-3d;
 }
 
 .main .mainlinks .mainstart:hover .arrow{
